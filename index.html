@@ -82,6 +82,12 @@
     .panel { padding: clamp(26px, 5vw, 56px); }
     .panel h3 { font-size: clamp(22px, 3vw, 28px); letter-spacing: -.035em; line-height: 1.45; margin: 0 0 20px; }
     .panel p:last-child { margin-bottom: 0; }
+    .research-list { display: grid; gap: 20px; }
+    .research-item { padding: clamp(25px, 4vw, 42px); }
+    .research-item .research-title { margin-bottom: 14px; }
+    .research-role { font-size: 13px; font-weight: 700; color: #3a4a64; background: #f0f5ff; border-radius: 12px; padding: 10px 14px; margin: 14px 0 18px; }
+    .gallery-caption { font-size: 13px; font-weight: 650; color: #596171; margin-top: 8px; text-align: center; }
+    .screenshot-tile { min-width: 0; }
     .research-meta { color: var(--accent); font-size: 12px; font-weight: 780; letter-spacing: .1em; margin-bottom: 15px; }
     .research-title { font-size: clamp(21px, 3vw, 28px); font-weight: 700; line-height: 1.4; letter-spacing: -.025em; margin: 0 0 22px; }
     .link { display: inline-flex; margin-top: 16px; color: var(--accent); font-weight: 720; font-size: 14px; }
@@ -145,7 +151,7 @@
             <div class="project-content">
               <div class="project-category">PERSONAL PROJECT · iOS APP</div>
               <h3>Doubtly</h3>
-              <p>個人で企画・開発したiOSアプリケーション。制作の背景や実装した機能、技術的な工夫について紹介します。</p>
+              <p>「本当か、それとも嘘か？」をみんなで考える、投稿・投票型のiOSアプリ。気になる話題を投稿し、Trust / Doubtで投票したり、検索したりできます。</p>
               <div class="tags"><span class="tag">iOS</span><span class="tag">App Development</span><span class="tag">Personal Project</span></div>
               <a class="link" href="#doubtly-gallery">アプリの画面を見る ↗</a>
             </div>
@@ -169,13 +175,13 @@
       <div class="container">
         <div class="section-label">APP PREVIEW</div>
         <h2 class="section-title" id="gallery-heading">Doubtly — Screenshots</h2>
-        <p class="gallery-intro">Doubtlyのアプリ画面を紹介します。画像をクリックすると拡大して表示できます。</p>
+        <p class="gallery-intro">Doubtlyでは、投稿された話題に対して「Trust（本当だと思う）」か「Doubt（疑わしいと思う）」を投票できます。カテゴリ別のタイムライン、検索、投票結果、投稿フォームなどを実装しました。画像をクリックすると拡大表示できます。</p>
         <div class="screenshot-grid">
-          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット1を拡大"><img src="images/doubtly-1.png" alt="Doubtlyのスクリーンショット1" loading="lazy"></button>
-          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット2を拡大"><img src="images/doubtly-2.png" alt="Doubtlyのスクリーンショット2" loading="lazy"></button>
-          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット3を拡大"><img src="images/doubtly-3.png" alt="Doubtlyのスクリーンショット3" loading="lazy"></button>
-          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット4を拡大"><img src="images/doubtly-4.png" alt="Doubtlyのスクリーンショット4" loading="lazy"></button>
-          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット5を拡大"><img src="images/doubtly-5.png" alt="Doubtlyのスクリーンショット5" loading="lazy"></button>
+          <div class="screenshot-tile"><button class="screenshot-button" type="button" aria-label="投票結果の画像を拡大"><img src="images/doubtly-1.png" alt="Doubtly：投票結果" loading="lazy"></button><div class="gallery-caption">投票結果</div></div>
+          <div class="screenshot-tile"><button class="screenshot-button" type="button" aria-label="投票前の画面の画像を拡大"><img src="images/doubtly-2.png" alt="Doubtly：投票前の画面" loading="lazy"></button><div class="gallery-caption">投票前の画面</div></div>
+          <div class="screenshot-tile"><button class="screenshot-button" type="button" aria-label="投稿検索の画像を拡大"><img src="images/doubtly-3.png" alt="Doubtly：投稿検索" loading="lazy"></button><div class="gallery-caption">投稿検索</div></div>
+          <div class="screenshot-tile"><button class="screenshot-button" type="button" aria-label="チュートリアルの画像を拡大"><img src="images/doubtly-4.png" alt="Doubtly：チュートリアル" loading="lazy"></button><div class="gallery-caption">チュートリアル</div></div>
+          <div class="screenshot-tile"><button class="screenshot-button" type="button" aria-label="新規投稿の画像を拡大"><img src="images/doubtly-5.png" alt="Doubtly：新規投稿" loading="lazy"></button><div class="gallery-caption">新規投稿</div></div>
         </div>
       </div>
     </section>
@@ -189,6 +195,7 @@
           <p>金沢大学大学院の博士後期課程に在籍し、数理モデルや数値シミュレーションを用いて、生物の形づくりに関する研究に取り組んでいます。</p>
           <p>物理学や数学を基盤としながら、生物学や情報科学など、専門分野の枠にとらわれず新しいことに挑戦してきました。複雑な現象の背後にある仕組みを理解し、数理モデルやプログラムとして表現することに面白さを感じています。</p>
           <p>研究活動とは別に、個人でアプリケーションの企画・設計・開発にも取り組んできました。アイデアを思いつくだけで終わらせず、実際に動くものとして形にすることを大切にしています。</p>
+          <p>また、共同研究では、自分のモデルや解析方法をほかの研究者に共有したり、研究成果を伝えるための図版作成に携わったりしてきました。技術をつくることと、その内容を人に伝えることの両方を大切にしています。</p>
           <p>このサイトでは、これまでの制作物と研究活動の一部をご紹介します。</p>
         </div>
       </div>
@@ -196,14 +203,31 @@
 
     <section id="research" class="content-section" aria-labelledby="research-heading">
       <div class="container">
-        <div class="section-label">RESEARCH</div>
+        <div class="section-label">PUBLICATIONS &amp; COLLABORATIONS</div>
         <h2 class="section-title" id="research-heading">Research</h2>
-        <div class="panel">
-          <div class="research-meta">NATURE COMMUNICATIONS · 2026</div>
-          <h3 class="research-title">Epithelium Stratifies via Nucleation and Growth Induced by Foam-Geometric Instability</h3>
-          <p>細胞が一層に並んだ上皮組織が、複数の層へと変化する仕組みについて研究しています。</p>
-          <p>細胞培養実験と3次元数理モデルを組み合わせ、上皮組織の多層化が「核生成と成長」に類似した過程で進行することや、その背景にある幾何学的・力学的な仕組みを調べました。</p>
-          <a class="link" href="https://doi.org/10.1038/s41467-026-78964-1" target="_blank" rel="noopener noreferrer">Read Publication ↗</a>
+        <p class="gallery-intro">数理モデルとコンピュータシミュレーションを用いて、細胞集団が形を変える仕組みを研究しています。主導した研究だけでなく、モデルの活用や図の制作を通じた共同研究にも参加してきました。</p>
+        <div class="research-list">
+          <article class="panel research-item">
+            <div class="research-meta">NATURE COMMUNICATIONS · 2026</div>
+            <h3 class="research-title">Epithelium Stratifies via Nucleation and Growth Induced by Foam-Geometric Instability</h3>
+            <div class="research-role">主な研究テーマ｜上皮組織の多層化・3次元Vertex Model</div>
+            <p>一層の細胞からなる上皮組織が、どこから、どのように多層化するのか。細胞培養実験と3次元数理モデルを組み合わせ、核生成と成長に似た過程と、その背景にある幾何学的・力学的な不安定性について調べました。</p>
+            <a class="link" href="https://doi.org/10.1038/s41467-026-78964-1" target="_blank" rel="noopener noreferrer">Read Publication ↗</a>
+          </article>
+          <article class="panel research-item">
+            <div class="research-meta">JOURNAL OF THE MECHANICAL BEHAVIOR OF BIOMEDICAL MATERIALS · 2026</div>
+            <h3 class="research-title">Computational design for engineering layered tissue architectures via cellular interfacial tension modulation</h3>
+            <div class="research-role">第二著者｜研究の進め方の助言・3次元Vertex Modelの活用・解析支援</div>
+            <p>細胞間の界面張力を変えることで、細胞の層構造をどのように設計できるかを数値シミュレーションで検討した研究です。自身の研究で用いてきたモデルと関連する解析を基盤として、筆頭著者に研究の進め方を助言し、解析にも協力しました。</p>
+            <a class="link" href="https://doi.org/10.1016/j.jmbbm.2026.107597" target="_blank" rel="noopener noreferrer">Read Publication ↗</a>
+          </article>
+          <article class="panel research-item">
+            <div class="research-meta">ACTA BIOMATERIALIA · 2023</div>
+            <h3 class="research-title">Multicellular dynamics on structured surfaces: Stress concentration is a key to controlling complex microtissue morphology on engineered scaffolds</h3>
+            <div class="research-role">共著｜研究図版の作成を支援</div>
+            <p>細胞が足場の曲面上で集団的に変形・剥離する現象を、実験とシミュレーションで調べた研究です。私は主に研究内容を伝えるための画像作成を手伝いました。異なる手法を用いる共同研究に参加し、研究成果の可視化について学ぶ機会になりました。</p>
+            <a class="link" href="https://doi.org/10.1016/j.actbio.2023.05.012" target="_blank" rel="noopener noreferrer">Read Publication ↗</a>
+          </article>
         </div>
       </div>
     </section>
