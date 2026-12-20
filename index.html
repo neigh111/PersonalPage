@@ -3,34 +3,531 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doubtly - サポート</title>
+
+    <title>Portfolio | Software Development</title>
+
     <style>
+        :root {
+            --background: #f8f9fb;
+            --foreground: #1d1d1f;
+            --secondary: #6e6e73;
+            --accent: #007aff;
+            --border: #e5e5e7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
-            line-height: 1.6;
+            margin: 0;
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Helvetica Neue",
+                "Segoe UI",
+                sans-serif;
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.7;
         }
-        .redirect-button {
-            background-color: #007AFF;
-            color: white;
-            padding: 15px 30px;
+
+        a {
             text-decoration: none;
-            border-radius: 8px;
-            display: inline-block;
-            margin: 20px 0;
+            color: inherit;
         }
+
+        /* Navigation */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+
+        .hero {
+            max-width: 1100px;
+            margin: auto;
+            padding: 130px 30px 110px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 90px);
+            font-weight: 750;
+            letter-spacing: -4px;
+            line-height: 1.1;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            color: var(--secondary);
+            font-size: 18px;
+            max-width: 650px;
+        }
+
+        /* Sections */
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 60px 30px;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin: 0 0 40px;
+        }
+
+        /* Project Cards */
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+        }
+
+        .project-visual {
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doubtly {
+            background:
+                linear-gradient(
+                    135deg,
+                    #dcecff 0%,
+                    #eef4ff 50%,
+                    #d9e5ff 100%
+                );
+        }
+
+        .janken {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffe8d9 0%,
+                    #fff3e9 50%,
+                    #ffe0cb 100%
+                );
+        }
+
+        .app-icon {
+            width: 125px;
+            height: 125px;
+            border-radius: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .doubtly .app-icon {
+            background: #007aff;
+            color: white;
+        }
+
+        .janken .app-icon {
+            background: #ff914d;
+            color: white;
+        }
+
+        .project-content {
+            padding: 32px;
+        }
+
+        .project-category {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .project-content h3 {
+            font-size: 27px;
+            letter-spacing: -0.7px;
+            margin: 10px 0 15px;
+        }
+
+        .project-content p {
+            color: var(--secondary);
+            font-size: 15px;
+            min-height: 70px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 25px 0;
+        }
+
+        .tag {
+            font-size: 12px;
+            background: #f1f2f4;
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: #555;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* About */
+
+        .about-box {
+            background: white;
+            border-radius: 22px;
+            padding: 55px;
+            border: 1px solid var(--border);
+        }
+
+        .about-box h3 {
+            font-size: 27px;
+            margin-top: 0;
+        }
+
+        .about-box p {
+            color: var(--secondary);
+            max-width: 750px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--secondary);
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Mobile */
+
+        @media(max-width: 700px) {
+
+            .hero {
+                padding: 90px 25px 70px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .about-box {
+                padding: 30px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+        }
+
     </style>
 </head>
+
 <body>
-    <h1>Doubtly - サポート</h1>
-    <p>Doubtlyアプリをご利用いただき、ありがとうございます。</p>
-    <p>サポートが必要な場合は、以下のフォームからお問い合わせください：</p>
-    
-    <a href="https://docs.google.com/forms/d/1TZkcBs_9verSMRR4c_7YyOAdAPMXTT-tWrqZhNQMc0Q/edit?hl=ja" 
-       class="redirect-button" target="_blank">
-        サポートフォームを開く
-    </a>
+
+    <!-- Navigation -->
+
+    <nav>
+        <div class="nav-container">
+
+            <a href="#" class="logo">
+                Portfolio.
+            </a>
+
+            <div class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- Hero -->
+
+    <header class="hero">
+
+        <div class="eyebrow">
+            SOFTWARE DEVELOPMENT
+        </div>
+
+        <h1>
+            Ideas into<br>
+            <span>Reality.</span>
+        </h1>
+
+        <p>
+            好奇心を形にする。<br>
+            個人で企画・開発したソフトウェアや
+            アプリケーションを紹介しています。
+        </p>
+
+    </header>
+
+
+    <!-- Projects -->
+
+    <section id="projects">
+
+        <div class="section-label">
+            SELECTED WORKS
+        </div>
+
+        <h2 class="section-title">
+            Projects
+        </h2>
+
+        <div class="projects">
+
+            <!-- Doubtly -->
+
+            <article class="project-card">
+
+                <div class="project-visual doubtly">
+                    <div class="app-icon">
+                        ?
+                    </div>
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        IOS APPLICATION
+                    </div>
+
+                    <h3>Doubtly</h3>
+
+                    <p>
+                        個人で企画・開発したiOSアプリケーション。
+                        開発の背景や実装した機能、
+                        技術的な工夫を紹介します。
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">iOS</span>
+                        <span class="tag">App Development</span>
+                        <span class="tag">Personal Project</span>
+                    </div>
+
+                    <a href="doubtly.html"
+                       class="project-link">
+                        View Project →
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- 座右の銘じゃんけん -->
+
+            <article class="project-card">
+
+                <div class="project-visual janken">
+                    <div class="app-icon">
+                        ✌
+                    </div>
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-category">
+                        APPLICATION
+                    </div>
+
+                    <h3>座右の銘じゃんけん</h3>
+
+                    <p>
+                        個人制作したアプリケーション。
+                        制作のきっかけやアイデア、
+                        開発過程を紹介します。
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">App Development</span>
+                        <span class="tag">Creative Project</span>
+                    </div>
+
+                    <a href="janken.html"
+                       class="project-link">
+                        View Project →
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- About -->
+
+    <section id="about">
+
+        <div class="section-label">
+            ABOUT
+        </div>
+
+        <h2 class="section-title">
+            About Me
+        </h2>
+
+        <div class="about-box">
+
+            <h3>
+                好奇心から、モノづくりへ。
+            </h3>
+
+            <p>
+                興味を持ったアイデアを実際の形にすることを
+                大切にしています。
+            </p>
+
+            <p>
+                個人でアプリケーションの企画から設計、
+                実装まで取り組んできました。
+                このサイトでは、これまでに制作した
+                作品とその開発過程を紹介しています。
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer id="contact">
+
+        <div class="footer-links">
+
+            <a href="https://github.com/USERNAME"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+        </div>
+
+        <p>
+            © 2026 Portfolio. All rights reserved.
+        </p>
+
+    </footer>
+
 </body>
 </html>
