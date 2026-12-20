@@ -111,6 +111,31 @@
       .nav-links { width: 100%; justify-content: space-between; }
       html { scroll-padding-top: 110px; }
     }
+
+    /* Travel map */
+    .travel-panel { padding: clamp(20px, 3vw, 38px); }
+    .travel-heading { display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:22px; }
+    .travel-heading p { margin:0; }
+    .travel-count { display:flex; align-items:baseline; gap:7px; color:var(--accent); white-space:nowrap; }
+    .travel-count strong { font-size:36px; line-height:1; letter-spacing:-.05em; }
+    .travel-count span { font-size:13px; font-weight:700; }
+    .map-frame { background:#eff5fd; border-radius:18px; overflow:hidden; position:relative; border:1px solid #e1eaf6; }
+    #world-map { display:block; width:100%; height:auto; aspect-ratio: 1.85 / 1; }
+    .map-ocean { fill:#eff5fd; }
+    .map-country { fill:#d9e0ea; stroke:#fff; stroke-width:.65; vector-effect:non-scaling-stroke; transition:fill .18s ease; }
+    .map-country.visited { fill:#2563eb; }
+    .map-country:hover, .map-country:focus { stroke:#293c65; stroke-width:1.5; outline:none; }
+    .map-country.visited:hover { fill:#1744b8; }
+    .map-tooltip { position:absolute; pointer-events:none; background:#17223b; color:white; font-size:12px; padding:5px 10px; border-radius:8px; transform:translate(-50%,-115%); white-space:nowrap; display:none; }
+    .map-legend { display:flex; gap:20px; flex-wrap:wrap; margin:16px 0 22px; font-size:12px; color:var(--secondary); }
+    .legend-item { display:inline-flex; align-items:center; gap:8px; }
+    .legend-dot { display:inline-block; width:14px; height:14px; border-radius:4px; background:#d9e0ea; }
+    .legend-dot.visited { background:#2563eb; }
+    .country-list { display:flex; gap:10px; flex-wrap:wrap; min-height:40px; }
+    .country-pill { display:inline-flex; align-items:center; border-radius:999px; padding:7px 14px; background:#edf3ff; color:#1b4cbb; font-weight:650; font-size:13px; }
+    .travel-empty { color:var(--secondary); font-size:14px; }
+    .map-status { color:var(--secondary); text-align:center; padding:12px; font-size:13px; }
+    @media(max-width:520px) { .travel-heading { align-items:flex-start; } #world-map { aspect-ratio:1.45 / 1; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
@@ -125,6 +150,7 @@
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#research">Research</a>
+        <a href="#travel">Travel</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -241,6 +267,28 @@
       </div>
     </section>
 
+
+    <section id="travel" class="content-section" aria-labelledby="travel-heading">
+      <div class="container">
+        <div class="section-label">BEYOND RESEARCH</div>
+        <h2 class="section-title" id="travel-heading">Travel — Places I've Been</h2>
+        <p class="gallery-intro">これまでに訪れた国々を地図に記録しています。青く表示された国が訪問した国です。国にカーソルを合わせると国名を確認できます。</p>
+        <div class="panel travel-panel">
+          <div class="travel-heading">
+            <p>世界を巡って、新しい文化や考え方に触れることも楽しみの一つです。</p>
+            <div class="travel-count"><strong id="country-count">0</strong><span>countries visited</span></div>
+          </div>
+          <div class="map-frame" id="map-frame">
+            <svg id="world-map" viewBox="0 0 960 520" role="img" aria-label="訪問した国を青色で表示する世界地図"><rect class="map-ocean" width="960" height="520"></rect></svg>
+            <div class="map-tooltip" id="map-tooltip" role="status"></div>
+          </div>
+          <p class="map-status" id="map-status">地図を読み込んでいます…</p>
+          <div class="map-legend"><span class="legend-item"><i class="legend-dot visited"></i>訪問した国</span><span class="legend-item"><i class="legend-dot"></i>その他の国</span></div>
+          <div id="country-list" class="country-list" aria-live="polite"><span class="travel-empty">訪問国リストは準備中です。</span></div>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="content-section" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-label">GET IN TOUCH</div>
@@ -274,6 +322,88 @@
     });
     document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  </script>
+
+  <!-- World map: country polygons are sourced from the World Atlas / Natural Earth dataset. -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script>
+    // 訪問済みの国。今後はここに国名を追加してください。
+    const VISITED_COUNTRIES = [
+      "Vietnam",
+      "Singapore",
+      "Taiwan",
+      "Australia",
+      "United States of America",
+      "Germany",
+      "Japan"
+    ];
+
+    const COUNTRY_NAME_JA = {
+      'Japan':'日本', 'France':'フランス', 'United Kingdom':'イギリス', 'United States of America':'アメリカ',
+      'South Korea':'韓国', 'China':'中国', 'Taiwan':'台湾', 'Thailand':'タイ', 'Vietnam':'ベトナム',
+      'Canada':'カナダ', 'Australia':'オーストラリア', 'Germany':'ドイツ', 'Italy':'イタリア',
+      'Spain':'スペイン', 'Switzerland':'スイス', 'Netherlands':'オランダ', 'Belgium':'ベルギー',
+      'Singapore':'シンガポール', 'Malaysia':'マレーシア', 'Indonesia':'インドネシア',
+      'India':'インド', 'New Zealand':'ニュージーランド', 'Austria':'オーストリア',
+      'Portugal':'ポルトガル', 'Czechia':'チェコ', 'Poland':'ポーランド', 'Sweden':'スウェーデン',
+      'Norway':'ノルウェー', 'Denmark':'デンマーク', 'Finland':'フィンランド', 'Ireland':'アイルランド',
+      'United Arab Emirates':'アラブ首長国連邦', 'Turkey':'トルコ', 'Türkiye':'トルコ'
+    };
+    (async function drawVisitedWorldMap() {
+      const status = document.getElementById('map-status');
+      const list = document.getElementById('country-list');
+      try {
+        if (!window.d3 || !window.topojson) throw new Error('地図描画ライブラリを読み込めませんでした。');
+        const mapData = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json');
+        const features = topojson.feature(mapData, mapData.objects.countries).features;
+        const nameSet = new Set(features.map(c => c.properties.name));
+        const normalized = VISITED_COUNTRIES.map(name => {
+          if (name === 'United States') return 'United States of America';
+          if (name === 'Korea') return 'South Korea';
+          return name;
+        });
+        const visited = new Set(normalized.filter(name => nameSet.has(name)));
+        const missing = normalized.filter(name => !nameSet.has(name));
+        document.getElementById('country-count').textContent = visited.size;
+        list.replaceChildren();
+        if (!visited.size) {
+          const msg = document.createElement('span'); msg.className='travel-empty';
+          msg.textContent='訪問国リストは準備中です。'; list.appendChild(msg);
+        } else {
+          [...visited].sort().forEach(name => {
+            const pill=document.createElement('span'); pill.className='country-pill';
+            pill.textContent=COUNTRY_NAME_JA[name] || name; list.appendChild(pill);
+          });
+        }
+        const svg=d3.select('#world-map');
+        const projection=d3.geoNaturalEarth1().fitExtent([[16,20],[944,500]], {type:'Sphere'});
+        const path=d3.geoPath(projection);
+        const tooltip=document.getElementById('map-tooltip');
+        const frame=document.getElementById('map-frame');
+        svg.selectAll('path.map-country').data(features).join('path')
+          .attr('class',d=>'map-country'+(visited.has(d.properties.name)?' visited':''))
+          .attr('d',path)
+          .attr('tabindex',0)
+          .attr('aria-label',d=>(COUNTRY_NAME_JA[d.properties.name] || d.properties.name)+(visited.has(d.properties.name)?'：訪問済み':''))
+          .on('pointermove',function(event,d){
+            const r=frame.getBoundingClientRect();
+            tooltip.textContent=(COUNTRY_NAME_JA[d.properties.name] || d.properties.name)+(visited.has(d.properties.name)?' ✓':'');
+            tooltip.style.left=(event.clientX-r.left)+'px'; tooltip.style.top=(event.clientY-r.top)+'px'; tooltip.style.display='block';
+          })
+          .on('pointerleave',()=>tooltip.style.display='none')
+          .on('focus',function(event,d){
+            tooltip.textContent=(COUNTRY_NAME_JA[d.properties.name] || d.properties.name)+(visited.has(d.properties.name)?' ✓':'');
+            tooltip.style.left='50%';tooltip.style.top='30px';tooltip.style.display='block';
+          })
+          .on('blur',()=>tooltip.style.display='none');
+        status.textContent=missing.length ? `地図に見つからない国名：${missing.join('、')}（英語名を確認してください）` : '';
+        if (!missing.length) status.hidden=true;
+      } catch(e) {
+        status.textContent='地図を表示できませんでした。インターネット接続をご確認ください。';
+        console.error('Travel map:',e);
+      }
+    })();
   </script>
 </body>
 </html>
