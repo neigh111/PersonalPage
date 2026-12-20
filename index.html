@@ -91,6 +91,8 @@
     .research-meta { color: var(--accent); font-size: 12px; font-weight: 780; letter-spacing: .1em; margin-bottom: 15px; }
     .research-title { font-size: clamp(21px, 3vw, 28px); font-weight: 700; line-height: 1.4; letter-spacing: -.025em; margin: 0 0 22px; }
     .link { display: inline-flex; margin-top: 16px; color: var(--accent); font-weight: 720; font-size: 14px; }
+    .project-links { display: flex; align-items: center; flex-wrap: wrap; column-gap: 22px; row-gap: 4px; }
+    .source-note { color: var(--secondary); font-size: 13px; margin: 4px 0 22px; }
     .contact-panel { background: linear-gradient(135deg, #fff, #edf4ff); border-color: #dce7fc; }
     .email { color: var(--foreground) !important; font-size: clamp(17px, 2.6vw, 22px) !important; font-weight: 740; overflow-wrap: anywhere; margin-top: 22px !important; margin-bottom: 2px !important; }
     .email-note { font-size: 12px !important; }
@@ -195,6 +197,7 @@
       <div class="container">
         <div class="section-label">SELECTED WORKS</div>
         <h2 class="section-title" id="projects-heading">Projects</h2>
+        <p class="source-note">一部の制作物については、ソースコードをGitHubで公開しています。</p>
         <div class="projects">
           <article class="project-card">
             <div class="project-visual doubtly"><img class="app-icon-image" src="images/doubtly.png" alt="Doubtlyのアプリアイコン" width="145" height="145"></div>
@@ -203,7 +206,10 @@
               <h3>Doubtly</h3>
               <p>「本当か、それとも嘘か？」をみんなで考える、投稿・投票型のiOSアプリ。気になる話題を投稿し、Trust / Doubtで投票したり、検索したりできます。</p>
               <div class="tags"><span class="tag">iOS</span><span class="tag">App Development</span><span class="tag">Personal Project</span></div>
-              <a class="link" href="#doubtly-gallery">アプリの画面を見る ↗</a>
+              <div class="project-links">
+                <a class="link" href="#doubtly-gallery">アプリの画面を見る ↗</a>
+                <a class="link" href="https://github.com/neigh111/Doubtly" target="_blank" rel="noopener noreferrer" aria-label="DoubtlyのソースコードをGitHubで見る">GitHubでコードを見る ↗</a>
+              </div>
             </div>
           </article>
           <article class="project-card">
@@ -213,7 +219,10 @@
               <h3>座右の銘がちゃ</h3>
               <p>座右の銘をカード化して、じゃんけんのようなシステムで対戦できます。自分の座右の銘を決めて（世界で一人だけしか登録できません）戦います。</p>
               <div class="tags"><span class="tag">App Development</span><span class="tag">Creative Project</span></div>
-              <div class="project-note">※詳細ページ・アプリアイコンは今後追加予定です。</div>
+              <div class="project-links">
+                <a class="link" href="https://github.com/neigh111/probgame" target="_blank" rel="noopener noreferrer" aria-label="座右の銘がちゃのソースコードをGitHubで見る">GitHubでコードを見る ↗</a>
+              </div>
+              <div class="project-note">※アプリアイコンは今後追加予定です。</div>
             </div>
           </article>
         </div>
@@ -338,6 +347,7 @@
       "Germany",
       "Japan",
       "Korea"
+      
     ];
 
     const COUNTRY_NAME_JA = {
