@@ -1,533 +1,200 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Portfolio | Software Development</title>
-
-    <style>
-        :root {
-            --background: #f8f9fb;
-            --foreground: #1d1d1f;
-            --secondary: #6e6e73;
-            --accent: #007aff;
-            --border: #e5e5e7;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family:
-                -apple-system,
-                BlinkMacSystemFont,
-                "Helvetica Neue",
-                "Segoe UI",
-                sans-serif;
-            background: var(--background);
-            color: var(--foreground);
-            line-height: 1.7;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* Navigation */
-
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(255,255,255,0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 18px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            font-size: 14px;
-            color: var(--secondary);
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Hero */
-
-        .hero {
-            max-width: 1100px;
-            margin: auto;
-            padding: 130px 30px 110px;
-        }
-
-        .eyebrow {
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .hero h1 {
-            font-size: clamp(48px, 8vw, 90px);
-            font-weight: 750;
-            letter-spacing: -4px;
-            line-height: 1.1;
-            margin: 25px 0;
-        }
-
-        .hero h1 span {
-            color: var(--secondary);
-        }
-
-        .hero p {
-            color: var(--secondary);
-            font-size: 18px;
-            max-width: 650px;
-        }
-
-        /* Sections */
-
-        section {
-            max-width: 1100px;
-            margin: auto;
-            padding: 60px 30px;
-        }
-
-        .section-label {
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        .section-title {
-            font-size: 38px;
-            font-weight: 700;
-            letter-spacing: -1.5px;
-            margin: 0 0 40px;
-        }
-
-        /* Project Cards */
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 25px;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 22px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            transition:
-                transform 0.3s ease,
-                box-shadow 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 18px 45px rgba(0,0,0,0.08);
-        }
-
-        .project-visual {
-            height: 260px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .doubtly {
-            background:
-                linear-gradient(
-                    135deg,
-                    #dcecff 0%,
-                    #eef4ff 50%,
-                    #d9e5ff 100%
-                );
-        }
-
-        .janken {
-            background:
-                linear-gradient(
-                    135deg,
-                    #ffe8d9 0%,
-                    #fff3e9 50%,
-                    #ffe0cb 100%
-                );
-        }
-
-        .app-icon {
-            width: 125px;
-            height: 125px;
-            border-radius: 28px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 48px;
-            box-shadow:
-                0 15px 35px rgba(0,0,0,0.12);
-        }
-
-        .doubtly .app-icon {
-            background: #007aff;
-            color: white;
-        }
-
-        .janken .app-icon {
-            background: #ff914d;
-            color: white;
-        }
-
-        .project-content {
-            padding: 32px;
-        }
-
-        .project-category {
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .project-content h3 {
-            font-size: 27px;
-            letter-spacing: -0.7px;
-            margin: 10px 0 15px;
-        }
-
-        .project-content p {
-            color: var(--secondary);
-            font-size: 15px;
-            min-height: 70px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 25px 0;
-        }
-
-        .tag {
-            font-size: 12px;
-            background: #f1f2f4;
-            padding: 6px 12px;
-            border-radius: 20px;
-            color: #555;
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--accent);
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .project-link:hover {
-            text-decoration: underline;
-        }
-
-        /* About */
-
-        .about-box {
-            background: white;
-            border-radius: 22px;
-            padding: 55px;
-            border: 1px solid var(--border);
-        }
-
-        .about-box h3 {
-            font-size: 27px;
-            margin-top: 0;
-        }
-
-        .about-box p {
-            color: var(--secondary);
-            max-width: 750px;
-        }
-
-        /* Footer */
-
-        footer {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--secondary);
-            font-size: 13px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-bottom: 20px;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent);
-        }
-
-        /* Mobile */
-
-        @media(max-width: 700px) {
-
-            .hero {
-                padding: 90px 25px 70px;
-            }
-
-            .hero h1 {
-                letter-spacing: -2px;
-            }
-
-            .projects {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title {
-                font-size: 30px;
-            }
-
-            .about-box {
-                padding: 30px;
-            }
-
-            .nav-links {
-                gap: 15px;
-            }
-
-        }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shuya Fukamachiの個人開発作品と研究活動を紹介するポートフォリオです。">
+  <title>Shuya Fukamachi | Portfolio</title>
+  <style>
+    :root {
+      --background: #f7f8fb;
+      --surface: #ffffff;
+      --foreground: #1d1d1f;
+      --secondary: #626976;
+      --accent: #2563eb;
+      --border: #e5e9f0;
+      --radius: 24px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #93c5fd; outline-offset: 4px; border-radius: 4px; }
+    .container { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    .site-nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.87);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 24px; }
+    .brand { font-weight: 760; font-size: 19px; letter-spacing: -.04em; white-space: nowrap; }
+    .nav-links { display: flex; gap: clamp(12px, 2.8vw, 30px); align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--secondary); font-size: 13px; font-weight: 600; }
+    .nav-links a:hover, .link:hover { color: var(--accent); }
+    .hero { padding: clamp(90px, 11vw, 150px) 0 clamp(84px, 9vw, 120px); }
+    .eyebrow, .section-label { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { font-size: clamp(54px, 9vw, 100px); line-height: 1.08; font-weight: 780; letter-spacing: -.07em; margin: 23px 0 26px; }
+    h1 span { color: #858e9c; }
+    .hero-lead { color: var(--secondary); max-width: 680px; font-size: clamp(16px, 2vw, 19px); }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: 999px; font-size: 14px; font-weight: 700; border: 1px solid var(--border); transition: transform .2s, box-shadow .2s; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(20,32,50,.1); }
+    .button.primary { background: var(--foreground); border-color: var(--foreground); color: white; }
+    .button.secondary { background: var(--surface); }
+    section.content-section { padding: 46px 0 70px; }
+    .section-title { margin: 7px 0 34px; font-size: clamp(30px, 4.5vw, 42px); font-weight: 740; letter-spacing: -.045em; line-height: 1.25; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+    .project-card, .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .project-card { transition: transform .25s, box-shadow .25s; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 18px 48px rgba(31,41,55,.08); }
+    .project-visual { height: 264px; display: grid; place-items: center; }
+    .doubtly { background: linear-gradient(135deg, #d6e8ff, #eff5ff 55%, #c6d9ff); }
+    .janken { background: linear-gradient(135deg, #ffe4d3, #fff4eb 55%, #ffd7b8); }
+    .app-icon { display: grid; place-items: center; width: 132px; height: 132px; border-radius: 30px; font-size: 54px; font-weight: 700; box-shadow: 0 18px 38px rgba(20,30,50,.14); }
+    .doubtly .app-icon { background: #2879ee; color: white; }
+    .janken .app-icon { background: #ff944f; color: white; }
+    .project-content { padding: 30px 32px 34px; }
+    .project-category { font-size: 11px; color: var(--accent); font-weight: 800; letter-spacing: .12em; }
+    .project-content h3 { font-size: 27px; line-height: 1.35; letter-spacing: -.035em; margin: 10px 0 13px; }
+    .project-content p, .panel p { color: var(--secondary); font-size: 15px; margin: 0 0 15px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+    .tag { display: inline-block; border-radius: 999px; background: #f1f4f8; color: #596171; padding: 5px 12px; font-size: 12px; }
+    .project-note { margin-top: 24px; font-size: 12px; color: #7d8592; }
+    .panel { padding: clamp(26px, 5vw, 56px); }
+    .panel h3 { font-size: clamp(22px, 3vw, 28px); letter-spacing: -.035em; line-height: 1.45; margin: 0 0 20px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .research-meta { color: var(--accent); font-size: 12px; font-weight: 780; letter-spacing: .1em; margin-bottom: 15px; }
+    .research-title { font-size: clamp(21px, 3vw, 28px); font-weight: 700; line-height: 1.4; letter-spacing: -.025em; margin: 0 0 22px; }
+    .link { display: inline-flex; margin-top: 16px; color: var(--accent); font-weight: 720; font-size: 14px; }
+    .contact-panel { background: linear-gradient(135deg, #fff, #edf4ff); border-color: #dce7fc; }
+    .email { color: var(--foreground) !important; font-size: clamp(17px, 2.6vw, 22px) !important; font-weight: 740; overflow-wrap: anywhere; margin-top: 22px !important; margin-bottom: 2px !important; }
+    .email-note { font-size: 12px !important; }
+    footer { border-top: 1px solid var(--border); text-align: center; color: var(--secondary); font-size: 12px; padding: 32px 20px 42px; }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, 1100px); }
+      .nav-inner { min-height: 68px; }
+      .brand { font-size: 16px; }
+      .nav-links { gap: 11px; }
+      .nav-links a { font-size: 11px; }
+      .projects { grid-template-columns: 1fr; }
+      .project-visual { height: 230px; }
+      .project-content { padding: 25px; }
+      section.content-section { padding: 35px 0 55px; }
+    }
+    @media (max-width: 430px) {
+      .nav-inner { align-items: flex-start; padding-block: 14px; flex-direction: column; gap: 7px; }
+      .nav-links { width: 100%; justify-content: space-between; }
+      html { scroll-padding-top: 110px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <nav class="site-nav" aria-label="メインナビゲーション">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">Portfolio.</a>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
 
-    <!-- Navigation -->
-
-    <nav>
-        <div class="nav-container">
-
-            <a href="#" class="logo">
-                Portfolio.
-            </a>
-
-            <div class="nav-links">
-                <a href="#projects">Projects</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </div>
-
-        </div>
-    </nav>
-
-
-    <!-- Hero -->
-
-    <header class="hero">
-
-        <div class="eyebrow">
-            SOFTWARE DEVELOPMENT
-        </div>
-
-        <h1>
-            Ideas into<br>
-            <span>Reality.</span>
-        </h1>
-
-        <p>
-            好奇心を形にする。<br>
-            個人で企画・開発したソフトウェアや
-            アプリケーションを紹介しています。
-        </p>
-
+  <main id="top">
+    <header class="container hero">
+      <div class="eyebrow">SOFTWARE DEVELOPMENT &amp; RESEARCH</div>
+      <h1>Ideas into<br><span>Reality.</span></h1>
+      <p class="hero-lead">好奇心を、形にする。<br>個人で企画・開発したアプリケーションと、数理モデル・シミュレーションを用いた研究活動を紹介します。</p>
+      <div class="hero-actions">
+        <a href="#projects" class="button primary">View Projects ↗</a>
+        <a href="#about" class="button secondary">About Me</a>
+      </div>
     </header>
 
-
-    <!-- Projects -->
-
-    <section id="projects">
-
-        <div class="section-label">
-            SELECTED WORKS
-        </div>
-
-        <h2 class="section-title">
-            Projects
-        </h2>
-
+    <section id="projects" class="content-section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-label">SELECTED WORKS</div>
+        <h2 class="section-title" id="projects-heading">Projects</h2>
         <div class="projects">
-
-            <!-- Doubtly -->
-
-            <article class="project-card">
-
-                <div class="project-visual doubtly">
-                    <div class="app-icon">
-                        ?
-                    </div>
-                </div>
-
-                <div class="project-content">
-
-                    <div class="project-category">
-                        IOS APPLICATION
-                    </div>
-
-                    <h3>Doubtly</h3>
-
-                    <p>
-                        個人で企画・開発したiOSアプリケーション。
-                        開発の背景や実装した機能、
-                        技術的な工夫を紹介します。
-                    </p>
-
-                    <div class="tags">
-                        <span class="tag">iOS</span>
-                        <span class="tag">App Development</span>
-                        <span class="tag">Personal Project</span>
-                    </div>
-
-                    <a href="doubtly.html"
-                       class="project-link">
-                        View Project →
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- 座右の銘じゃんけん -->
-
-            <article class="project-card">
-
-                <div class="project-visual janken">
-                    <div class="app-icon">
-                        ✌
-                    </div>
-                </div>
-
-                <div class="project-content">
-
-                    <div class="project-category">
-                        APPLICATION
-                    </div>
-
-                    <h3>座右の銘じゃんけん</h3>
-
-                    <p>
-                        個人制作したアプリケーション。
-                        制作のきっかけやアイデア、
-                        開発過程を紹介します。
-                    </p>
-
-                    <div class="tags">
-                        <span class="tag">App Development</span>
-                        <span class="tag">Creative Project</span>
-                    </div>
-
-                    <a href="janken.html"
-                       class="project-link">
-                        View Project →
-                    </a>
-
-                </div>
-
-            </article>
-
+          <article class="project-card">
+            <div class="project-visual doubtly" aria-hidden="true"><div class="app-icon">?</div></div>
+            <div class="project-content">
+              <div class="project-category">PERSONAL PROJECT · iOS APP</div>
+              <h3>Doubtly</h3>
+              <p>個人で企画・開発したiOSアプリケーション。制作の背景や実装した機能、技術的な工夫について紹介します。</p>
+              <div class="tags"><span class="tag">iOS</span><span class="tag">App Development</span><span class="tag">Personal Project</span></div>
+              <div class="project-note">※詳細ページ・アプリ画像は今後追加予定です。</div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-visual janken" aria-hidden="true"><div class="app-icon">✌</div></div>
+            <div class="project-content">
+              <div class="project-category">PERSONAL PROJECT · APPLICATION</div>
+              <h3>座右の銘じゃんけん</h3>
+              <p>個人で制作したアプリケーション。アイデアの着想から形にするまでの過程を紹介します。</p>
+              <div class="tags"><span class="tag">App Development</span><span class="tag">Creative Project</span></div>
+              <div class="project-note">※詳細ページ・アプリ画像は今後追加予定です。</div>
+            </div>
+          </article>
         </div>
-
+      </div>
     </section>
 
-
-    <!-- About -->
-
-    <section id="about">
-
-        <div class="section-label">
-            ABOUT
+    <section id="about" class="content-section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-label">ABOUT</div>
+        <h2 class="section-title" id="about-heading">About Me</h2>
+        <div class="panel">
+          <h3>好奇心から、モノづくりへ。</h3>
+          <p>金沢大学大学院の博士後期課程に在籍し、数理モデルや数値シミュレーションを用いて、生物の形づくりに関する研究に取り組んでいます。</p>
+          <p>物理学や数学を基盤としながら、生物学や情報科学など、専門分野の枠にとらわれず新しいことに挑戦してきました。複雑な現象の背後にある仕組みを理解し、数理モデルやプログラムとして表現することに面白さを感じています。</p>
+          <p>研究活動とは別に、個人でアプリケーションの企画・設計・開発にも取り組んできました。アイデアを思いつくだけで終わらせず、実際に動くものとして形にすることを大切にしています。</p>
+          <p>このサイトでは、これまでの制作物と研究活動の一部をご紹介します。</p>
         </div>
-
-        <h2 class="section-title">
-            About Me
-        </h2>
-
-        <div class="about-box">
-
-            <h3>
-                好奇心から、モノづくりへ。
-            </h3>
-
-            <p>
-                興味を持ったアイデアを実際の形にすることを
-                大切にしています。
-            </p>
-
-            <p>
-                個人でアプリケーションの企画から設計、
-                実装まで取り組んできました。
-                このサイトでは、これまでに制作した
-                作品とその開発過程を紹介しています。
-            </p>
-
-        </div>
-
+      </div>
     </section>
 
-
-    <!-- Footer -->
-
-    <footer id="contact">
-
-        <div class="footer-links">
-
-            <a href="https://github.com/neigh111"
-               target="_blank"
-               rel="noopener noreferrer">
-                GitHub
-            </a>
-
+    <section id="research" class="content-section" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-label">RESEARCH</div>
+        <h2 class="section-title" id="research-heading">Research</h2>
+        <div class="panel">
+          <div class="research-meta">NATURE COMMUNICATIONS · 2026</div>
+          <h3 class="research-title">Epithelium Stratifies via Nucleation and Growth Induced by Foam-Geometric Instability</h3>
+          <p>細胞が一層に並んだ上皮組織が、複数の層へと変化する仕組みについて研究しています。</p>
+          <p>細胞培養実験と3次元数理モデルを組み合わせ、上皮組織の多層化が「核生成と成長」に類似した過程で進行することや、その背景にある幾何学的・力学的な仕組みを調べました。</p>
+          <a class="link" href="https://doi.org/10.1038/s41467-026-78964-1" target="_blank" rel="noopener noreferrer">Read Publication ↗</a>
         </div>
+      </div>
+    </section>
 
-        <p>
-            © 2026 Portfolio. All rights reserved.
-        </p>
+    <section id="contact" class="content-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-label">GET IN TOUCH</div>
+        <h2 class="section-title" id="contact-heading">Contact</h2>
+        <div class="panel contact-panel">
+          <h3>お問い合わせ</h3>
+          <p>制作物や研究活動についてのご質問・お問い合わせは、以下のメールアドレスまでお願いいたします。</p>
+          <p class="email">neg22367アットgmail.com</p>
+          <p class="email-note">※「アット」を「@」に置き換えてください。</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    </footer>
-
+  <footer>© 2026 Shuya Fukamachi. All rights reserved.</footer>
 </body>
 </html>
