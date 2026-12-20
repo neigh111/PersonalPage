@@ -59,7 +59,18 @@
     .doubtly { background: linear-gradient(135deg, #d6e8ff, #eff5ff 55%, #c6d9ff); }
     .janken { background: linear-gradient(135deg, #ffe4d3, #fff4eb 55%, #ffd7b8); }
     .app-icon { display: grid; place-items: center; width: 132px; height: 132px; border-radius: 30px; font-size: 54px; font-weight: 700; box-shadow: 0 18px 38px rgba(20,30,50,.14); }
-    .doubtly .app-icon { background: #2879ee; color: white; }
+    .app-icon-image { width: 145px; height: 145px; object-fit: cover; border-radius: 32px; box-shadow: 0 18px 38px rgba(20,30,50,.17); }
+    .gallery-intro { color: var(--secondary); max-width: 740px; margin-top: -12px; margin-bottom: 28px; }
+    .screenshot-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 17px; }
+    .screenshot-button { display: block; padding: 0; border: 0; border-radius: 18px; overflow: hidden; cursor: zoom-in; background: #e8edf7; box-shadow: 0 10px 32px rgba(31,41,55,.07); transition: transform .2s, box-shadow .2s; }
+    .screenshot-button:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(31,41,55,.13); }
+    .screenshot-button img { width: 100%; height: auto; aspect-ratio: 9 / 19.5; object-fit: contain; display: block; }
+    .gallery-dialog { width: min(520px, calc(100vw - 32px)); max-height: 90dvh; padding: 12px; border: 0; border-radius: 22px; background: #fff; box-shadow: 0 24px 90px rgba(0,0,0,.25); }
+    .gallery-dialog::backdrop { background: rgba(9,15,28,.78); }
+    .gallery-dialog img { display: block; max-width: 100%; max-height: calc(90dvh - 70px); margin: 0 auto; object-fit: contain; }
+    .dialog-close { display: block; margin: 0 0 8px auto; padding: 5px 12px; border: 0; border-radius: 10px; background: #edf1f7; font-size: 20px; cursor: pointer; }
+    @media (max-width: 860px) { .screenshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
     .project-typography { color: #8c5b43; font-size: clamp(23px, 3vw, 33px); font-weight: 750; letter-spacing: -.04em; text-align: center; padding: 24px; }
     .project-content { padding: 30px 32px 34px; }
     .project-category { font-size: 11px; color: var(--accent); font-weight: 800; letter-spacing: .12em; }
@@ -130,13 +141,13 @@
         <h2 class="section-title" id="projects-heading">Projects</h2>
         <div class="projects">
           <article class="project-card">
-            <div class="project-visual doubtly" aria-hidden="true"><div class="app-icon">?</div></div>
+            <div class="project-visual doubtly"><img class="app-icon-image" src="images/doubtly.png" alt="Doubtlyのアプリアイコン" width="145" height="145"></div>
             <div class="project-content">
               <div class="project-category">PERSONAL PROJECT · iOS APP</div>
               <h3>Doubtly</h3>
               <p>個人で企画・開発したiOSアプリケーション。制作の背景や実装した機能、技術的な工夫について紹介します。</p>
               <div class="tags"><span class="tag">iOS</span><span class="tag">App Development</span><span class="tag">Personal Project</span></div>
-              <div class="project-note">※詳細ページ・アプリ画像は今後追加予定です。</div>
+              <a class="link" href="#doubtly-gallery">アプリの画面を見る ↗</a>
             </div>
           </article>
           <article class="project-card">
@@ -149,6 +160,22 @@
               <div class="project-note">※詳細ページ・アプリアイコンは今後追加予定です。</div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doubtlyのスクリーンショット：画像名は images/doubtly-1.png ～ doubtly-5.png に統一 -->
+    <section id="doubtly-gallery" class="content-section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-label">APP PREVIEW</div>
+        <h2 class="section-title" id="gallery-heading">Doubtly — Screenshots</h2>
+        <p class="gallery-intro">Doubtlyのアプリ画面を紹介します。画像をクリックすると拡大して表示できます。</p>
+        <div class="screenshot-grid">
+          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット1を拡大"><img src="images/doubtly-1.png" alt="Doubtlyのスクリーンショット1" loading="lazy"></button>
+          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット2を拡大"><img src="images/doubtly-2.png" alt="Doubtlyのスクリーンショット2" loading="lazy"></button>
+          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット3を拡大"><img src="images/doubtly-3.png" alt="Doubtlyのスクリーンショット3" loading="lazy"></button>
+          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット4を拡大"><img src="images/doubtly-4.png" alt="Doubtlyのスクリーンショット4" loading="lazy"></button>
+          <button class="screenshot-button" type="button" aria-label="Doubtlyのスクリーンショット5を拡大"><img src="images/doubtly-5.png" alt="Doubtlyのスクリーンショット5" loading="lazy"></button>
         </div>
       </div>
     </section>
@@ -196,5 +223,24 @@
   </main>
 
   <footer>© 2026 Shuya Fukamachi. All rights reserved.</footer>
+
+  <dialog class="gallery-dialog" id="image-dialog" aria-label="拡大したアプリ画面">
+    <button class="dialog-close" type="button" aria-label="閉じる">×</button>
+    <img id="dialog-image" alt="拡大したアプリ画面">
+  </dialog>
+  <script>
+    const dialog = document.getElementById('image-dialog');
+    const dialogImage = document.getElementById('dialog-image');
+    document.querySelectorAll('.screenshot-button').forEach(button => {
+      button.addEventListener('click', () => {
+        const img = button.querySelector('img');
+        dialogImage.src = img.src;
+        dialogImage.alt = img.alt;
+        dialog.showModal();
+      });
+    });
+    document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  </script>
 </body>
 </html>
